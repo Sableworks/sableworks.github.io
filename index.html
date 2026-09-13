@@ -6,7 +6,7 @@
     <title>Sableworks — a one-person software workshop</title>
     <meta
       name="description"
-      content="Sableworks is a one-person workshop: open-source tools, shipped in public. First releases are PocketBook e-ink utilities. More is in progress."
+      content="Sableworks is a one-person workshop: open-source tools and PocketBook games, shipped in public."
     />
     <link rel="canonical" href="https://sableworks.github.io/" />
     <meta property="og:type" content="website" />
@@ -14,14 +14,14 @@
     <meta property="og:title" content="Sableworks — a one-person software workshop" />
     <meta
       property="og:description"
-      content="Open-source tools, shipped in public. E-ink utilities first."
+      content="Open-source tools and PocketBook games, shipped in public."
     />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Sableworks — a one-person software workshop" />
     <meta
       name="twitter:description"
-      content="Open-source tools, shipped in public. E-ink utilities first."
+      content="Open-source tools and PocketBook games, shipped in public."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="mark.png" />
@@ -58,7 +58,7 @@
         <p class="hero-sub">Digital prototyping and open-source tools.</p>
         <p class="hero-lead">
           A one-person digital workshop. I build software and ship tools that
-          solve real problems. E-ink utilities are out first. Always
+          solve real problems. E-ink utilities and PocketBook games. Always
           prototyping.
         </p>
         <p class="hero-actions">
@@ -73,8 +73,8 @@
           <p class="eyebrow">01 — Workshop</p>
           <h2 id="work-title">Recent work</h2>
           <p class="section-lead">
-            Real tools first, then whatever is on the bench. Repositories are
-            the source of truth — this page only points there.
+            Tools and PocketBook games. Repositories are the source of truth —
+            this page only points there.
           </p>
         </header>
 
@@ -204,25 +204,132 @@
             </div>
           </article>
 
-          <article class="project-card project-card--soon">
+          <article class="project-card">
             <div class="project-media" aria-hidden="true">
               <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                 <rect width="480" height="640" fill="#121211" />
-                <line x1="72" y1="220" x2="210" y2="220" stroke="#3dff87" stroke-width="1.5" />
-                <line x1="72" y1="270" x2="320" y2="270" stroke="#2c2c28" stroke-width="1.5" />
-                <line x1="72" y1="320" x2="270" y2="320" stroke="#2c2c28" stroke-width="1.5" />
-                <line x1="72" y1="370" x2="150" y2="370" stroke="#2c2c28" stroke-width="1.5" />
+                <circle cx="168" cy="268" r="28" fill="none" stroke="#3dff87" stroke-width="1.5" />
+                <circle cx="240" cy="268" r="28" fill="none" stroke="#3dff87" stroke-width="1.5" />
+                <circle cx="312" cy="268" r="28" fill="none" stroke="#3dff87" stroke-width="1.5" />
+                <circle cx="204" cy="340" r="28" fill="none" stroke="#2c2c28" stroke-width="1.5" />
+                <circle cx="276" cy="340" r="28" fill="none" stroke="#2c2c28" stroke-width="1.5" />
+                <circle cx="240" cy="412" r="28" fill="none" stroke="#2c2c28" stroke-width="1.5" />
               </svg>
             </div>
             <div class="project-body">
               <ul class="pills">
-                <li>Later</li>
+                <li>Open source</li>
+                <li>PocketBook</li>
+                <li>Verse Pro Color</li>
+                <li>Match-3</li>
               </ul>
-              <h3>On the bench</h3>
+              <h3>Clink</h3>
               <p>
-                Something else will land here. It might be another reader tool;
-                it might not. This tile waits until there’s a download — no
-                roadmap, no teaser.
+                Match-3 on PocketBook Verse Pro Color (B300). Classic, Endless,
+                and Timed. Specials, tools, and a score. English UI. Other
+                PocketBook models are untested. No ZIP yet — build
+                <code>clink.app</code> from the repo.
+              </p>
+              <ol class="install">
+                <li>Build <code>clink.app</code> with Docker (see GitHub).</li>
+                <li>Copy it into <code>applications/</code>, then eject USB.</li>
+                <li>Launch <strong>Clink</strong> from the applications menu.</li>
+              </ol>
+              <p class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/Sableworks/pocketbook-verse-pro-clink"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <rect width="480" height="640" fill="#121211" />
+                <line x1="150" y1="420" x2="330" y2="420" stroke="#2c2c28" stroke-width="1.5" />
+                <line x1="170" y1="360" x2="310" y2="360" stroke="#2c2c28" stroke-width="1.5" />
+                <line x1="190" y1="300" x2="290" y2="300" stroke="#2c2c28" stroke-width="1.5" />
+                <line x1="210" y1="240" x2="270" y2="240" stroke="#3dff87" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <ul class="pills">
+                <li>Open source</li>
+                <li>PocketBook</li>
+                <li>Verse Pro Color</li>
+                <li>Quiz</li>
+              </ul>
+              <h3>Quiz Ladder</h3>
+              <p>
+                Fifteen-rung quiz on PocketBook Verse Pro Color (B300). Helps,
+                safe havens, scores. English by default; Polish and German in
+                the language menu. Other models are untested. No ZIP yet — build
+                from the repo.
+              </p>
+              <ol class="install">
+                <li>Build <code>quizladder.app</code> with Docker (see GitHub).</li>
+                <li>Copy <code>quizladder.app</code> and <code>quizladder.png</code> into <code>applications/</code>, then eject USB.</li>
+                <li>Launch <strong>Quiz Ladder</strong> from the applications menu.</li>
+              </ol>
+              <p class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/Sableworks/pocketbook-verse-pro-quiz-ladder"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <rect width="480" height="640" fill="#121211" />
+                <rect x="156" y="200" width="168" height="168" fill="none" stroke="#2c2c28" stroke-width="1.5" />
+                <rect x="156" y="200" width="42" height="42" fill="#3dff87" />
+                <rect x="240" y="200" width="42" height="42" fill="#3dff87" />
+                <rect x="198" y="242" width="42" height="42" fill="#3dff87" />
+                <rect x="282" y="242" width="42" height="42" fill="#3dff87" />
+                <rect x="156" y="284" width="42" height="42" fill="#3dff87" />
+                <rect x="240" y="284" width="42" height="42" fill="#3dff87" />
+                <rect x="198" y="326" width="42" height="42" fill="#3dff87" />
+                <rect x="282" y="326" width="42" height="42" fill="#3dff87" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <ul class="pills">
+                <li>Open source</li>
+                <li>PocketBook</li>
+                <li>Verse Pro Color</li>
+                <li>Draughts</li>
+              </ul>
+              <h3>Checkers</h3>
+              <p>
+                English draughts on PocketBook Verse Pro Color (B300). Four AI
+                levels, hotseat, scores. English UI. Other PocketBook models are
+                untested. No ZIP yet — build <code>checkers.app</code> from the
+                repo.
+              </p>
+              <ol class="install">
+                <li>Build <code>checkers.app</code> with Docker (see GitHub).</li>
+                <li>Copy it into <code>applications/</code>, then eject USB.</li>
+                <li>Launch <strong>Checkers</strong> from the applications menu.</li>
+              </ol>
+              <p class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/Sableworks/pocketbook-verse-pro-checkers"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
               </p>
             </div>
           </article>
