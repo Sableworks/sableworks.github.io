@@ -53,7 +53,7 @@
           if (zip && zip.browser_download_url) {
             link.href = zip.browser_download_url;
           }
-          var tag = document.querySelector("[data-latest-tag]");
+          var tag = link.querySelector("[data-latest-tag]");
           if (tag && rel.tag_name) {
             tag.textContent = rel.tag_name;
           }
