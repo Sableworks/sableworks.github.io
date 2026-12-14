@@ -18,6 +18,7 @@
 
   document.querySelectorAll("[data-gallery]").forEach(initGallery);
   bindLatestRelease();
+  bindPlatformFilter();
 
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
@@ -35,6 +36,78 @@
 
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function bindPlatformFilter() {
+    var buttons = Array.prototype.slice.call(
+      document.querySelectorAll("[data-platform]")
+    );
+    if (!buttons.length) return;
+
+    var cards = Array.prototype.slice.call(
+      document.querySelectorAll("[data-platforms]")
+    );
+    var emptyNotes = Array.prototype.slice.call(
+      document.querySelectorAll("[data-catalog-empty]")
+    );
+
+    function apply(platform, scrollTo) {
+      cards.forEach(function (card) {
+        var list = (card.getAttribute("data-platforms") || "").split(/\s+/);
+        var show = platform === "all" || list.indexOf(platform) !== -1;
+        card.hidden = !show;
+      });
+      buttons.forEach(function (button) {
+        button.setAttribute(
+          "aria-pressed",
+          button.getAttribute("data-platform") === platform ? "true" : "false"
+        );
+      });
+      emptyNotes.forEach(function (note) {
+        var grid = note.parentElement && note.parentElement.querySelector(".project-grid");
+        var visible = grid
+          ? grid.querySelectorAll("[data-platforms]:not([hidden])").length
+          : 0;
+        note.hidden = visible !== 0;
+      });
+      if (scrollTo) {
+        var target = document.querySelector(scrollTo);
+        if (target) {
+          target.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "start",
+          });
+        }
+      }
+    }
+
+    function platformFromHash() {
+      var hash = (location.hash || "").replace("#", "");
+      if (hash === "pocketbook" || hash === "kindle" || hash === "all") return hash;
+      return null;
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var platform = button.getAttribute("data-platform");
+        if (!platform) return;
+        if (platform === "all") {
+          history.replaceState(null, "", location.pathname + location.search);
+        } else {
+          history.replaceState(null, "", "#" + platform);
+        }
+        apply(platform, "#tools");
+      });
+    });
+
+    window.addEventListener("hashchange", function () {
+      var platform = platformFromHash();
+      if (!platform) return;
+      apply(platform, "#tools");
+    });
+
+    var initial = platformFromHash();
+    apply(initial || "all", initial ? "#tools" : null);
   }
 
   function bindLatestRelease() {

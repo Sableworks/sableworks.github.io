@@ -6,7 +6,7 @@
     <title>Sableworks — a one-person software workshop</title>
     <meta
       name="description"
-      content="Sableworks is a one-person workshop: open-source tools and PocketBook games, shipped in public."
+      content="Sableworks is a one-person workshop: reader tools and PocketBook games, shipped in public. Dictionaries for PocketBook and Kindle."
     />
     <link rel="canonical" href="https://sableworks.github.io/" />
     <meta property="og:type" content="website" />
@@ -14,14 +14,14 @@
     <meta property="og:title" content="Sableworks — a one-person software workshop" />
     <meta
       property="og:description"
-      content="Open-source tools and PocketBook games, shipped in public."
+      content="Reader tools and PocketBook games. Dictionaries for PocketBook and Kindle."
     />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Sableworks — a one-person software workshop" />
     <meta
       name="twitter:description"
-      content="Open-source tools and PocketBook games, shipped in public."
+      content="Reader tools and PocketBook games. Dictionaries for PocketBook and Kindle."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="mark.png" />
@@ -42,6 +42,8 @@
         <ul class="nav-links">
           <li><a href="#tools">Tools</a></li>
           <li><a href="#games">Games</a></li>
+          <li><a href="#pocketbook">PocketBook</a></li>
+          <li><a href="#kindle">Kindle</a></li>
           <li>
             <a href="https://github.com/Sableworks" rel="noopener noreferrer">GitHub</a>
           </li>
@@ -59,16 +61,20 @@
         <p class="hero-sub">Digital prototyping and open-source tools.</p>
         <p class="hero-lead">
           A one-person digital workshop. I build software and ship tools that
-          solve real problems. Reader utilities in one place, PocketBook games
-          in another. Always prototyping.
+          solve real problems. Tools and games are separate. Dictionaries run
+          on PocketBook and Kindle; the other apps are PocketBook.
         </p>
         <p class="hero-actions">
           <a class="text-link" href="#tools">Tools</a>
           <span aria-hidden="true"> · </span>
           <a class="text-link" href="#games">Games</a>
-          <span aria-hidden="true"> · </span>
-          <a class="text-link" href="https://github.com/Sableworks" rel="noopener noreferrer">GitHub</a>
         </p>
+        <div class="platform-bar" role="group" aria-label="Platform">
+          <span class="platform-bar-label">Platform</span>
+          <button type="button" class="platform-btn" data-platform="all" aria-pressed="true">All</button>
+          <button type="button" class="platform-btn" data-platform="pocketbook">PocketBook</button>
+          <button type="button" class="platform-btn" data-platform="kindle">Kindle</button>
+        </div>
       </section>
 
       <section class="section" id="tools" aria-labelledby="tools-title">
@@ -82,7 +88,7 @@
         </header>
 
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <div
               class="project-shot"
               data-gallery
@@ -155,7 +161,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook kindle">
             <div class="project-media">
               <img
                 src="photos/dictionaries-sable.jpg"
@@ -167,34 +173,36 @@
             <div class="project-body">
               <ul class="pills">
                 <li>Open source</li>
-                <li>E-readers</li>
+                <li>PocketBook</li>
+                <li>Kindle</li>
                 <li>CC BY-SA</li>
-                <li>4 pairs</li>
               </ul>
               <h3>E-Ink Dictionaries</h3>
               <p>
-                Offline English, German, French, and Spanish ↔ Polish
-                dictionaries in <code>.dic</code> format — used by many
-                e-readers for lookup while reading, not only PocketBook.
-                Tested on PocketBook; other devices that accept the same packs
-                can use them too. Word data from Wiktionary / FreeDict
-                (CC BY-SA); keep that attribution if you redistribute.
+                Offline English, German, French, and Spanish ↔ Polish.
+                PocketBook uses <code>.dic</code>; Kindle uses <code>.mobi</code>.
+                Word data from Wiktionary / FreeDict (CC BY-SA); keep that
+                attribution if you redistribute.
               </p>
               <ol class="install">
-                <li>
-                  On PocketBook, show hidden files — Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd>;
-                  Windows: File Explorer → View → Hidden items.
-                </li>
-                <li>Copy the <code>.dic</code> files into <code>system/dictionaries</code> (the <code>system</code> folder is hidden). Other brands: that device’s dictionary folder.</li>
-                <li>Eject USB, then pick the dictionary on the reader.</li>
+                <li>PocketBook: copy <code>.dic</code> into <code>system/dictionaries</code> (hidden folder).</li>
+                <li>Kindle: copy <code>.mobi</code> into <code>documents/dictionaries/</code> over USB, not Send-to-Kindle.</li>
+                <li>Eject, then pick the dictionary on the reader.</li>
               </ol>
               <p class="project-links">
                 <a
                   class="project-link"
-                  href="/ebook-dictionaries/#download"
+                  href="/ebook-dictionaries/#pocketbook"
                   rel="noopener noreferrer"
                 >
-                  Download
+                  PocketBook
+                </a>
+                <a
+                  class="project-link"
+                  href="/ebook-dictionaries/#kindle"
+                  rel="noopener noreferrer"
+                >
+                  Kindle
                 </a>
                 <a
                   class="project-link"
@@ -219,8 +227,12 @@
           </p>
         </header>
 
+        <p class="catalog-empty" data-catalog-empty hidden>
+          No games for this platform yet. Dictionaries are under Tools.
+        </p>
+
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <div class="project-media" aria-hidden="true">
               <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                 <rect width="480" height="640" fill="#121211" />
@@ -269,7 +281,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <div class="project-media" aria-hidden="true">
               <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                 <rect width="480" height="640" fill="#121211" />
@@ -316,7 +328,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <div class="project-media" aria-hidden="true">
               <svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                 <rect width="480" height="640" fill="#121211" />

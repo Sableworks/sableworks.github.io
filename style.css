@@ -426,6 +426,51 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
+.platform-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+}
+
+.platform-bar-label,
+.platform-btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.platform-bar-label {
+  margin-right: 0.35rem;
+  color: var(--muted);
+}
+
+.platform-btn {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.platform-btn:hover,
+.platform-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.catalog-empty {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
 .kofi-btn {
   display: inline-flex;
   align-items: center;
