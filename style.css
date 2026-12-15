@@ -240,7 +240,7 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .project-card {
@@ -254,7 +254,6 @@ a:hover {
 
 .dict-matrix {
   width: 100%;
-  table-layout: fixed;
   border-collapse: collapse;
   margin: 0.15rem 0 0;
   font-size: 0.84rem;
@@ -285,9 +284,10 @@ a:hover {
 
 .dict-matrix thead th {
   color: var(--muted);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .dict-matrix a {
@@ -312,8 +312,12 @@ a:hover {
     border-bottom: 1px solid var(--line);
   }
 
-  .project-card:has(.dict-matrix) > .project-media > img {
+  .project-card:has(.dict-matrix) .project-media::before {
+    padding-bottom: 0;
     height: 14rem;
+  }
+
+  .project-card:has(.dict-matrix) > .project-media > img {
     object-fit: cover;
     object-position: top center;
   }
@@ -337,10 +341,17 @@ a:hover {
 
 .project-media {
   display: block;
-  align-self: center;
+  position: relative;
+  align-self: stretch;
   overflow: hidden;
   background: #efeae0;
   color: inherit;
+}
+
+.project-media::before {
+  content: "";
+  display: block;
+  padding-bottom: 133.333%;
 }
 
 a.project-media:hover {
@@ -362,8 +373,12 @@ a.project-media:hover {
 }
 
 .project-card > .project-media > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
 }
 
 .gallery-slide {
@@ -479,7 +494,7 @@ a.project-media:hover {
   text-transform: uppercase;
 }
 
-.project-links {
+.project-body .project-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
