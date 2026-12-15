@@ -8,7 +8,7 @@
   --accent-ink: #06140c;
   --focus: #7dffb0;
   --radius: 2px;
-  --max: 1120px;
+  --max: 1180px;
   --pad: clamp(1.25rem, 4vw, 3rem);
   --serif: "Instrument Serif", "Times New Roman", serif;
   --sans: "Instrument Sans", "Segoe UI", sans-serif;
@@ -239,36 +239,25 @@ a:hover {
 .project-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: stretch;
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .project-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.9fr) minmax(0, 1.15fr);
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--bg-elevated);
 }
 
-.project-card--feature {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-}
-
-.project-card--feature .project-media {
-  height: 100%;
-  border-bottom: none;
-  border-right: 1px solid var(--line);
-}
-
 .dict-matrix {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
-  margin: 0.25rem 0 0;
-  font-size: 0.95rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
 }
 
 .dict-matrix caption {
@@ -281,7 +270,7 @@ a:hover {
 
 .dict-matrix th,
 .dict-matrix td {
-  padding: 0.55rem 0.35rem;
+  padding: 0.42rem 0.2rem;
   border-bottom: 1px solid var(--line);
   text-align: center;
   font-weight: 500;
@@ -296,8 +285,8 @@ a:hover {
 
 .dict-matrix thead th {
   color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -309,16 +298,28 @@ a:hover {
   font-weight: 600;
 }
 
-@media (max-width: 720px) {
-  .project-card--feature {
+@media (max-width: 640px) {
+  .project-card {
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+  }
+
+  .project-card:has(.dict-matrix) {
     grid-template-columns: 1fr;
   }
 
-  .project-card--feature .project-media {
-    height: auto;
-    aspect-ratio: 3 / 4;
-    border-right: none;
+  .project-card:has(.dict-matrix) .project-media {
+    align-self: stretch;
     border-bottom: 1px solid var(--line);
+  }
+
+  .project-card:has(.dict-matrix) > .project-media > img {
+    height: 14rem;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .project-card:has(.dict-matrix) .project-body {
+    box-shadow: none;
   }
 }
 
@@ -335,11 +336,19 @@ a:hover {
 }
 
 .project-media {
-  position: relative;
-  aspect-ratio: 3 / 4;
+  display: block;
+  align-self: center;
   overflow: hidden;
-  background: #0b0b0a;
-  border-bottom: 1px solid var(--line);
+  background: #efeae0;
+  color: inherit;
+}
+
+a.project-media:hover {
+  color: inherit;
+}
+
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 
 .project-media > img,
@@ -350,6 +359,11 @@ a:hover {
   height: 100%;
   object-fit: contain;
   object-position: center;
+}
+
+.project-card > .project-media > img {
+  width: 100%;
+  height: auto;
 }
 
 .gallery-slide {
@@ -407,9 +421,11 @@ a:hover {
 .project-body {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  flex: 1;
-  padding: 1.35rem 1.35rem 1.5rem;
+  gap: 0.55rem;
+  min-width: 0;
+  height: 100%;
+  padding: 1.05rem 1.1rem 1.15rem;
+  box-shadow: inset 1px 0 0 var(--line);
 }
 
 .pills {
@@ -454,12 +470,42 @@ a:hover {
   border: 1px solid var(--line);
 }
 
+.project-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
   margin-top: auto;
-  padding-top: 0.35rem;
+  padding-top: 0.45rem;
+}
+
+.get-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.3rem 0.85rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.get-btn:hover {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .project-link {
@@ -481,9 +527,14 @@ a:hover {
 .project-body h3 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
   font-weight: 400;
   letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.project-body h3 a {
+  color: inherit;
 }
 
 .project-body p {
@@ -704,19 +755,15 @@ a:hover {
 }
 
 @media (min-width: 720px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem;
-  }
-
   .dl-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 980px) {
   .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 }
 
