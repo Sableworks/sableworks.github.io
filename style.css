@@ -252,6 +252,76 @@ a:hover {
   background: var(--bg-elevated);
 }
 
+.project-card--feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+}
+
+.project-card--feature .project-media {
+  height: 100%;
+  border-bottom: none;
+  border-right: 1px solid var(--line);
+}
+
+.dict-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.dict-matrix caption {
+  caption-side: bottom;
+  padding-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.dict-matrix th,
+.dict-matrix td {
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  font-weight: 500;
+}
+
+.dict-matrix th:first-child,
+.dict-matrix tbody th {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.dict-matrix thead th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dict-matrix a {
+  color: var(--accent);
+}
+
+.dict-mark {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .project-card--feature {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card--feature .project-media {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
 .project-shot {
   position: relative;
   display: flex;
