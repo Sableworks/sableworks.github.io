@@ -51,38 +51,44 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
+      <section class="hero hero--home" id="hero" aria-labelledby="hero-title">
         <p class="eyebrow">Built in public</p>
         <h1 id="hero-title" class="logo">
           <span class="accent">Sable</span>works
         </h1>
-        <p class="hero-sub">Digital prototyping and open-source tools.</p>
+        <p class="hero-sub">Free offline tools &amp; games for e-readers.</p>
         <p class="hero-lead">
-          A one-person digital workshop. I build software and ship tools that
-          solve real problems. Dictionaries are the main work: English, German,
-          French, and Spanish, both ways with Polish, on PocketBook, Kindle,
-          and Kobo.
+          A one-person digital workshop. Offline bilingual dictionaries
+          (EN, DE, FR, ES ↔ Polish) for PocketBook, Kindle, and Kobo, plus
+          native apps and games for PocketBook Verse Pro Color.
         </p>
-        <p class="hero-actions">
-          <a class="text-link" href="/ebook-dictionaries/#pocketbook">PocketBook</a>
-          <span aria-hidden="true"> · </span>
-          <a class="text-link" href="/ebook-dictionaries/#kindle">Kindle</a>
-          <span aria-hidden="true"> · </span>
-          <a class="text-link" href="/ebook-dictionaries/#kobo">Kobo</a>
-        </p>
+
+        <div class="hero-cta">
+          <a class="get-btn" href="/ebook-dictionaries/">Get Dictionaries</a>
+          <a class="ghost-btn" href="#tools">Browse Tools</a>
+          <a class="ghost-btn" href="#games">PocketBook Games</a>
+        </div>
+
+        <div class="platform-bar" role="group" aria-label="Filter projects by reader">
+          <span class="platform-bar-label">Your reader:</span>
+          <button class="platform-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="platform-btn" type="button" data-filter="pocketbook" aria-pressed="false">PocketBook</button>
+          <button class="platform-btn" type="button" data-filter="kindle" aria-pressed="false">Kindle</button>
+          <button class="platform-btn" type="button" data-filter="kobo" aria-pressed="false">Kobo</button>
+        </div>
       </section>
 
-      <section class="section" id="tools" aria-labelledby="tools-title">
+      <section class="section" id="tools" aria-labelledby="tools-title" data-catalog-section>
         <header class="section-header">
           <p class="eyebrow">01 — Tools</p>
           <h2 id="tools-title">Reader utilities</h2>
           <p class="section-lead">
-            Dictionaries on PocketBook, Kindle, and Kobo. RSVP on PocketBook.
+            Offline dictionaries for PocketBook, Kindle, and Kobo. RSVP speed reader for PocketBook.
           </p>
         </header>
 
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card project-card--featured" data-platforms="pocketbook kindle kobo">
             <a class="project-media" href="/ebook-dictionaries/" aria-label="E-Ink Dictionaries">
               <img
                 src="photos/dictionaries-haus-house.png"
@@ -95,11 +101,11 @@
               <p class="project-kicker">PocketBook · Kindle · Kobo · CC BY-SA</p>
               <h3><a href="/ebook-dictionaries/">E-Ink Dictionaries</a></h3>
               <p>
-                English, German, French, and Spanish, both ways with Polish.
-                A mark opens that reader’s packs.
+                English, German, French, and Spanish, both directions with Polish.
+                Pick your reader below or open the full pack list.
               </p>
               <table class="dict-matrix">
-                <caption>Both directions with Polish</caption>
+                <caption>Click a checkmark or reader name to jump directly to its packs</caption>
                 <thead>
                   <tr>
                     <th scope="col">Language</th>
@@ -110,25 +116,25 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">English</th>
+                    <th scope="row">English ↔ PL</th>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#pocketbook" aria-label="English dictionaries for PocketBook">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kindle" aria-label="English dictionaries for Kindle">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kobo" aria-label="English dictionaries for Kobo">✓</a></td>
                   </tr>
                   <tr>
-                    <th scope="row">German</th>
+                    <th scope="row">German ↔ PL</th>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#pocketbook" aria-label="German dictionaries for PocketBook">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kindle" aria-label="German dictionaries for Kindle">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kobo" aria-label="German dictionaries for Kobo">✓</a></td>
                   </tr>
                   <tr>
-                    <th scope="row">French</th>
+                    <th scope="row">French ↔ PL</th>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#pocketbook" aria-label="French dictionaries for PocketBook">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kindle" aria-label="French dictionaries for Kindle">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kobo" aria-label="French dictionaries for Kobo">✓</a></td>
                   </tr>
                   <tr>
-                    <th scope="row">Spanish</th>
+                    <th scope="row">Spanish ↔ PL</th>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#pocketbook" aria-label="Spanish dictionaries for PocketBook">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kindle" aria-label="Spanish dictionaries for Kindle">✓</a></td>
                     <td><a class="dict-mark" href="/ebook-dictionaries/#kobo" aria-label="Spanish dictionaries for Kobo">✓</a></td>
@@ -136,12 +142,16 @@
                 </tbody>
               </table>
               <p class="project-links">
+                <a class="get-btn" href="/ebook-dictionaries/">Download</a>
+                <a class="ghost-btn ghost-btn--sm" href="/ebook-dictionaries/#pocketbook">PocketBook</a>
+                <a class="ghost-btn ghost-btn--sm" href="/ebook-dictionaries/#kindle">Kindle</a>
+                <a class="ghost-btn ghost-btn--sm" href="/ebook-dictionaries/#kobo">Kobo</a>
                 <a class="project-link" href="https://github.com/Sableworks/ebook-dictionaries" rel="noopener noreferrer">GitHub</a>
               </p>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <a class="project-media" href="/rsvp/" aria-label="RSVP Reader">
               <img
                 src="photos/rsvp-pause.png"
@@ -154,8 +164,8 @@
               <p class="project-kicker">PocketBook · MIT</p>
               <h3><a href="/rsvp/">RSVP Reader</a></h3>
               <p>
-                One word at a time for EPUB. Pause to look the word up.
-                150 WPM, hard cap 200.
+                One word at a time for EPUB. Pause anytime to look the word up.
+                Recommended ~150 WPM (hard cap 200).
               </p>
               <p class="project-links">
                 <a class="get-btn" href="/rsvp/#download">Download</a>
@@ -172,17 +182,17 @@
         </div>
       </section>
 
-      <section class="section" id="games" aria-labelledby="games-title">
+      <section class="section" id="games" aria-labelledby="games-title" data-catalog-section>
         <header class="section-header">
           <p class="eyebrow">02 — Games</p>
-          <h2 id="games-title">Play on the reader</h2>
+          <h2 id="games-title">Play on PocketBook</h2>
           <p class="section-lead">
-            PocketBook Verse Pro Color. Unzip into <code>applications/</code>, then eject USB.
+            Built for PocketBook Verse Pro Color. Unzip into <code>applications/</code>, then eject USB.
           </p>
         </header>
 
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <a class="project-media" href="/clink/" aria-label="Clink">
               <img
                 src="photos/clink-board.png"
@@ -194,7 +204,7 @@
             <div class="project-body">
               <p class="project-kicker">PocketBook · Match-3</p>
               <h3><a href="/clink/">Clink</a></h3>
-              <p>Match-3. Classic, Endless, and Timed.</p>
+              <p>Match-3 puzzle with specials and tools. Classic, Endless, and Timed modes.</p>
               <p class="project-links">
                 <a class="get-btn" href="/clink/#download">Download</a>
                 <a
@@ -208,7 +218,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <a class="project-media" href="/quiz-ladder/" aria-label="Quiz Ladder">
               <img
                 src="photos/quiz-ladder-question.png"
@@ -220,7 +230,7 @@
             <div class="project-body">
               <p class="project-kicker">PocketBook · Quiz</p>
               <h3><a href="/quiz-ladder/">Quiz Ladder</a></h3>
-              <p>Fifteen rungs. English, Polish, and German.</p>
+              <p>Fifteen-rung trivia ladder with lifelines. Available in English, Polish, and German.</p>
               <p class="project-links">
                 <a class="get-btn" href="/quiz-ladder/#download">Download</a>
                 <a
@@ -234,7 +244,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-platforms="pocketbook">
             <a class="project-media" href="/checkers/" aria-label="Checkers">
               <img
                 src="photos/checkers-board.png"
@@ -246,7 +256,7 @@
             <div class="project-body">
               <p class="project-kicker">PocketBook · Draughts</p>
               <h3><a href="/checkers/">Checkers</a></h3>
-              <p>English draughts. Four levels, or two players.</p>
+              <p>English draughts with Undo and Hint. Play against four AI levels or two players.</p>
               <p class="project-links">
                 <a class="get-btn" href="/checkers/#download">Download</a>
                 <a

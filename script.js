@@ -18,6 +18,7 @@
 
   document.querySelectorAll("[data-gallery]").forEach(initGallery);
   bindLatestRelease();
+  initPlatformFilter();
 
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
@@ -35,6 +36,36 @@
 
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function initPlatformFilter() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".platform-btn[data-filter]"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card[data-platforms]"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll("[data-catalog-section]"));
+    if (!buttons.length || !cards.length) return;
+
+    function applyFilter(platform) {
+      buttons.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === platform ? "true" : "false");
+      });
+
+      cards.forEach(function (card) {
+        var list = (card.getAttribute("data-platforms") || "").split(/\s+/);
+        var match = platform === "all" || list.indexOf(platform) !== -1;
+        card.hidden = !match;
+      });
+
+      sections.forEach(function (section) {
+        var visible = section.querySelectorAll(".project-card:not([hidden])").length;
+        section.hidden = visible === 0;
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFilter(btn.getAttribute("data-filter") || "all");
+      });
+    });
   }
 
   function bindLatestRelease() {

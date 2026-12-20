@@ -1,13 +1,13 @@
 :root {
   --bg: #0b0b0a;
-  --bg-elevated: #121211;
+  --bg-elevated: #141413;
   --ink: #f3efe6;
-  --muted: #9a9488;
-  --line: rgba(243, 239, 230, 0.12);
+  --muted: #b0aa9e;
+  --line: rgba(243, 239, 230, 0.14);
   --accent: #3dff87;
   --accent-ink: #06140c;
   --focus: #7dffb0;
-  --radius: 2px;
+  --radius: 6px;
   --max: 1180px;
   --pad: clamp(1.25rem, 4vw, 3rem);
   --serif: "Instrument Serif", "Times New Roman", serif;
@@ -150,6 +150,45 @@ a:hover {
   border-bottom: 1px solid var(--line);
 }
 
+.hero--home {
+  padding-top: clamp(2.25rem, 6vw, 4.25rem);
+  padding-bottom: clamp(2.25rem, 6vw, 4rem);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.ghost-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ghost-btn--sm {
+  min-height: 1.8rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+}
+
 .eyebrow {
   margin: 0 0 1.75rem;
   color: var(--muted);
@@ -249,6 +288,7 @@ a:hover {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--bg-elevated);
 }
 
@@ -284,8 +324,8 @@ a:hover {
 
 .dict-matrix thead th {
   color: var(--muted);
-  font-size: 0.62rem;
-  letter-spacing: 0.03em;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -488,9 +528,9 @@ a.project-media:hover {
 .project-kicker {
   margin: 0;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -509,6 +549,7 @@ a.project-media:hover {
   justify-content: center;
   min-height: 2rem;
   padding: 0.3rem 0.85rem;
+  border-radius: var(--radius);
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 0.8125rem;
@@ -554,8 +595,9 @@ a.project-media:hover {
 
 .project-body p {
   margin: 0;
-  color: var(--muted);
+  color: #cbc5b9;
   font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .section + .section {
@@ -584,17 +626,20 @@ a.project-media:hover {
 }
 
 .platform-btn {
-  padding: 0.35rem 0.7rem;
+  padding: 0.4rem 0.85rem;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted);
   font-family: inherit;
   cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
 .platform-btn:hover,
 .platform-btn[aria-pressed="true"] {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--accent);
 }
 
@@ -779,6 +824,15 @@ a.project-media:hover {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+  }
+
+  .project-card--featured {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(15rem, 0.55fr) minmax(0, 1.45fr);
+  }
+
+  .project-card--featured > .project-media::before {
+    padding-bottom: 110%;
   }
 }
 
