@@ -338,6 +338,10 @@ a:hover {
   font-weight: 600;
 }
 
+.dict-miss {
+  color: var(--muted);
+}
+
 @media (max-width: 640px) {
   .project-card {
     grid-template-columns: 7.25rem minmax(0, 1fr);
