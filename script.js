@@ -59,6 +59,11 @@
         var visible = section.querySelectorAll(".project-card:not([hidden])").length;
         section.hidden = visible === 0;
       });
+
+      var pocketOnly = platform === "kindle" || platform === "kobo";
+      document.querySelectorAll("[data-pocket-only]").forEach(function (el) {
+        el.hidden = pocketOnly;
+      });
     }
 
     buttons.forEach(function (btn) {

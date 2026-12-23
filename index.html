@@ -40,8 +40,9 @@
       <nav class="nav" aria-label="Primary">
         <a class="nav-mark" href="#hero"><span class="accent">Sable</span><span class="nav-mark-suffix">works</span></a>
         <ul class="nav-links">
-          <li><a href="#tools">Tools</a></li>
-          <li><a href="#games">Games</a></li>
+          <li><a href="#dictionaries">Dictionaries</a></li>
+          <li data-pocket-only><a href="#tools">Tools</a></li>
+          <li data-pocket-only><a href="#games">Games</a></li>
           <li>
             <a href="https://github.com/Sableworks" rel="noopener noreferrer">GitHub</a>
           </li>
@@ -64,8 +65,8 @@
 
         <div class="hero-cta">
           <a class="get-btn" href="/ebook-dictionaries/">Get Dictionaries</a>
-          <a class="ghost-btn" href="#tools">Browse Tools</a>
-          <a class="ghost-btn" href="#games">PocketBook Games</a>
+          <a class="ghost-btn" href="#tools" data-pocket-only>Browse Tools</a>
+          <a class="ghost-btn" href="#games" data-pocket-only>PocketBook Games</a>
         </div>
 
         <div class="platform-bar" role="group" aria-label="Filter projects by reader">
@@ -77,12 +78,12 @@
         </div>
       </section>
 
-      <section class="section" id="tools" aria-labelledby="tools-title" data-catalog-section>
+      <section class="section" id="dictionaries" aria-labelledby="dictionaries-title" data-catalog-section>
         <header class="section-header">
-          <p class="eyebrow">01 — Tools</p>
-          <h2 id="tools-title">Reader utilities</h2>
+          <p class="eyebrow">01 — Dictionaries</p>
+          <h2 id="dictionaries-title">Lookup while you read</h2>
           <p class="section-lead">
-            Polish pairs, and English pairs with six more languages. The table shows which reader has both directions. RSVP is the PocketBook speed reader.
+            Polish pairs, and English pairs with six more languages. A mark means both directions on that reader.
           </p>
         </header>
 
@@ -100,10 +101,10 @@
               <p class="project-kicker">PocketBook · Kindle · Kobo · CC BY-SA</p>
               <h3><a href="/ebook-dictionaries/">E-Ink Dictionaries</a></h3>
               <p>
-                Polish with English, German, French, and Spanish. English with German, French, Spanish, Italian, Dutch, and Portuguese. A mark means both directions on that reader.
+                Polish with English, German, French, and Spanish. English with German, French, Spanish, Italian, Dutch, and Portuguese.
               </p>
               <table class="dict-matrix">
-                <caption>A mark means both directions. Click it to open that reader’s packs.</caption>
+                <caption>A mark means both directions. Click it to open that reader’s packs. Kindle also has English to German and English to Dutch.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Language</th>
@@ -184,7 +185,19 @@
               </p>
             </div>
           </article>
+        </div>
+      </section>
 
+      <section class="section" id="tools" aria-labelledby="tools-title" data-catalog-section>
+        <header class="section-header">
+          <p class="eyebrow">02 — Tools</p>
+          <h2 id="tools-title">Reader utilities</h2>
+          <p class="section-lead">
+            RSVP is the PocketBook speed reader. Pause anytime to look a word up.
+          </p>
+        </header>
+
+        <div class="project-grid">
           <article class="project-card" data-platforms="pocketbook">
             <a class="project-media" href="/rsvp/" aria-label="RSVP Reader">
               <img
@@ -218,7 +231,7 @@
 
       <section class="section" id="games" aria-labelledby="games-title" data-catalog-section>
         <header class="section-header">
-          <p class="eyebrow">02 — Games</p>
+          <p class="eyebrow">03 — Games</p>
           <h2 id="games-title">Play on PocketBook</h2>
           <p class="section-lead">
             Built for PocketBook Verse Pro Color. Unzip into <code>applications/</code>, then eject USB.
@@ -290,7 +303,7 @@
             <div class="project-body">
               <p class="project-kicker">PocketBook · Draughts</p>
               <h3><a href="/checkers/">Checkers</a></h3>
-              <p>English draughts with Undo and Hint. Play against four AI levels or two players.</p>
+              <p>English draughts with Learn, Undo, and Hint. Four AI levels or two players.</p>
               <p class="project-links">
                 <a class="get-btn" href="/checkers/#download">Download</a>
                 <a
@@ -308,7 +321,7 @@
 
       <section class="section support" id="support" aria-labelledby="support-title">
         <header class="section-header">
-          <p class="eyebrow">03 — Support</p>
+          <p class="eyebrow">04 — Support</p>
           <h2 id="support-title">If this helped you grow with me</h2>
           <p class="section-lead">
             I’m one person learning in public. Every Ko-fi is noticed — it
