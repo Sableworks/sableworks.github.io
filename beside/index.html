@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beside Reader — Sableworks</title>
+    <meta
+      name="description"
+      content="Beside Reader for PocketBook Verse Pro Color (B300). Download the ZIP, copy beside.app and the beside-reader folder onto the reader. Polish glosses beside harder English or German words."
+    />
+    <link rel="canonical" href="https://sableworks.github.io/beside/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sableworks.github.io/beside/" />
+    <meta property="og:title" content="Beside Reader — Sableworks" />
+    <meta
+      property="og:description"
+      content="Polish glosses beside harder English or German words in a DRM-free EPUB. Download the PocketBook ZIP — no build tools."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-mark" href="/"><span class="accent">Sable</span><span class="nav-mark-suffix">works</span></a>
+        <ul class="nav-links">
+          <li><a href="/ebook-dictionaries/">Dictionaries</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/#games">Games</a></li>
+          <li>
+            <a href="https://github.com/Sableworks" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li><a href="/#support">Support</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero hero--product" aria-labelledby="product-title">
+        <p class="eyebrow">PocketBook · MIT</p>
+        <h1 id="product-title">Beside Reader</h1>
+        <p class="hero-sub">Polish glosses beside the page.</p>
+        <p class="hero-lead">
+          A reader for DRM-free EPUB books on PocketBook Verse Pro Color (B300).
+          Choose English or German and a level from B1 to C2. Harder words stay
+          bold; the first time a word appears in a chapter, a short Polish gloss
+          sits in the margin. The on-device menus are in Polish. Other PocketBook
+          models are untested.
+        </p>
+        <p class="hero-actions">
+          <a class="text-link" href="#download">Download</a>
+          <span aria-hidden="true"> · </span>
+          <a
+            class="text-link"
+            href="https://github.com/Sableworks/beside-reader"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </p>
+      </section>
+
+      <section class="section" id="download" aria-labelledby="download-title">
+        <header class="section-header">
+          <p class="eyebrow">01 — Download</p>
+          <h2 id="download-title">Get the app</h2>
+          <p class="section-lead">
+            GitHub does not allow a bare <code>.app</code> file, so the binary
+            ships inside a ZIP with the gloss files and sample books. Unzip it,
+            then copy both parts onto the reader. No Docker, no compile.
+          </p>
+        </header>
+
+        <div class="dl-grid">
+          <a
+            class="dl-card"
+            id="beside-zip"
+            data-latest-release="Sableworks/beside-reader"
+            href="https://github.com/Sableworks/beside-reader/releases/download/v1.0.0/Beside-Reader-v1.0.0-PocketBook-Verse-Pro-Color.zip"
+          >
+            <strong>PocketBook Verse Pro Color</strong>
+            <p class="meta">
+              ZIP with <code>beside.app</code> and <code>beside-reader/</code> · latest
+              <span data-latest-tag>v1.0.0</span>
+            </p>
+            <span class="project-link">Download ZIP</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section prose" id="install" aria-labelledby="install-title">
+        <header class="section-header">
+          <p class="eyebrow">02 — Install</p>
+          <h2 id="install-title">On the reader</h2>
+        </header>
+        <ol class="install">
+          <li>Download the ZIP and unzip it.</li>
+          <li>Connect the PocketBook via USB (PC Link / mass storage).</li>
+          <li>Copy <code>beside.app</code> into <code>applications/</code>.</li>
+          <li>
+            Copy the <code>beside-reader</code> folder to the root of the same
+            storage. It must contain <code>en-pl.brl</code>, <code>de-pl.brl</code>,
+            and the sample books.
+          </li>
+          <li>Eject USB — apps often ignore new files while still connected.</li>
+          <li>Launch <strong>Beside Reader</strong> from the applications menu.</li>
+        </ol>
+        <p>
+          Open a DRM-free EPUB from the library, or the sample story for the
+          chosen language. Tap a marked word for the short gloss, plus a
+          PocketBook dictionary entry when one is installed. There are no
+          exercises, and the text is not simplified.
+        </p>
+        <p>
+          A browser edition lives in the
+          <a href="https://github.com/Sableworks/beside-reader" rel="noopener noreferrer">GitHub repository</a>
+          and needs a local server. The public download is the PocketBook ZIP.
+        </p>
+        <p>
+          Polish glosses come from the Sableworks English–Polish and
+          German–Polish dictionaries. That lexical content is CC BY-SA; keep
+          upstream attribution if you redistribute the gloss files.
+        </p>
+      </section>
+
+      <section class="section support" id="support" aria-labelledby="support-title">
+        <header class="section-header">
+          <p class="eyebrow">03 — Support</p>
+          <h2 id="support-title">If this helped you grow with me</h2>
+          <p class="section-lead">
+            I’m one person learning in public. Every Ko-fi is noticed — it
+            goes into tools and time for the next release, not a shop. Thank
+            you for making the next project possible.
+          </p>
+        </header>
+        <a
+          class="kofi-btn"
+          href="https://ko-fi.com/C3Q525T6Y5"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Support me on Ko-fi
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-mark" href="#top">
+        <img src="../mark.png" width="40" height="40" alt="Sableworks" />
+      </a>
+      <p class="footer-meta">
+        <a href="https://github.com/Sableworks" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true"> · </span>
+        <a href="mailto:blumek13@gmail.com">blumek13@gmail.com</a>
+        <span aria-hidden="true"> · </span>
+        <span id="year"></span>
+      </p>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
